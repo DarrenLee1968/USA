@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USA Holiday</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 10px; background-color: #f9f9f9; }
+  .tab { 
+    overflow: hidden; 
+    background-color: #333; 
+    display: flex; 
+    flex-wrap: wrap; 
+    border-radius: 5px 5px 0 0; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+  }
+  .tab button { background-color: inherit; color: white; float: left; border: none; outline: none; cursor: pointer; padding: 12px 10px; font-size: 15px; flex-grow: 1; text-align: center; }
+  .tab button:hover { background-color: #555; }
+  .tab button.active { background-color: #007BFF; font-weight: bold; }
+  .tabcontent { display: none; padding: 15px 0; border-top: none; }
+  .card-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); border-radius: 5px; overflow: hidden; background-color: white; }
+  .card-table th, .card-table td { border: 1px solid #ddd; padding: 12px; text-align: left; font-size: 14px; user-select: none; -webkit-user-select: none; word-wrap: break-word; word-break: break-word; }
+  .card-table th { background-color: #f4f4f4; width: 40%; font-weight: bold; color: #333; }
+  .indented-th { padding-left: 30px !important; font-weight: normal; }
+  h3 { background-color: #007BFF; color: white; padding: 12px; margin: 0 0 10px 0; border-radius: 5px; font-size: 16px; }
+  h4 { margin: 15px 0 5px 0; font-size: 15px; color: #333; }
+  ul { margin: 0 0 15px 0; padding-left: 20px; font-size: 14px; }
+  li { margin-bottom: 5px; }
+</style>
+</head>
+<body>
+
+<div class="tab">
+  <button class="tablinks" onclick="openTab(event, 'Itinerary')" id="defaultOpen">Itinerary</button>
+  <button class="tablinks" onclick="openTab(event, 'Flights')">Flights</button>
+  <button class="tablinks" onclick="openTab(event, 'CarHire')">Car Hire</button>
+  <button class="tablinks" onclick="openTab(event, 'UBER')">UBER</button>
+  <button class="tablinks" onclick="openTab(event, 'Accommodation')">Accommodation</button>
+  <button class="tablinks" onclick="openTab(event, 'Attractions')">Attractions</button>
+  <button class="tablinks" onclick="openTab(event, 'Media')">Media</button>
+</div>
+
+<div id="Itinerary" class="tabcontent">
+  <h3>Day 1 – Friday March 27</h3>
+  <ul>
+    <li>Darren, Tanya, Nathan, Maya fly Melbourne to Los Angeles
+      <ul>
+        <li>Stopover in Fiji</li>
+        <li>Activate US Mobile eSim. Log into airport WIFI and activate via the phone app.</li>
+        <li>Uber XXL to Hotel</li>
+        <li>Brayden, Larissa ???</li>
+      </ul>
+    </li>
+    <li>Sightseeing around LA
+      <ul>
+        <li>Hollywood walk of fame</li>
+        <li>Chinese Theatre</li>
+        <li>Dolby Theatre</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 2 – Saturday March 28</h3>
+  <ul>
+    <li>Sightseeing around LA
+      <ul>
+        <li>hire car from budget</li>
+        <li>book an uber to pick up car</li>
+        <li>Hollywood sign</li>
+        <li>Santa Monica pier</li>
+        <li>Rodeo drive</li>
+        <li>Beverley Hills / Sign</li>
+        <li>Griffith park</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 3 – Sunday March 29</h3>
+  <ul>
+    <li>Universal Studios / Theme Park
+      <ul>
+        <li>Warner Brothers Studios (Drive past)</li>
+        <li>Disney Studios (Drive past)</li>
+        <li>Rayleigh Studios (Drive past)</li>
+        <li>Paramount Studios (Drive past)</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 4 – Monday March 30</h3>
+  <ul>
+    <li>Drive hire car to Budget / pick up 12 seater van</li>
+    <li>Drive to Fresno
+      <ul>
+        <li>May have to bypass snow/ice</li>
+      </ul>
+    </li>
+    <li>Drop off suitcases at Picadilly Inn</li>
+    <li>Drop off 12 seater at airport</li>
+    <li>Pickup 7 seater (Turo.com) from airport</li>
+    <li>Buy snow cables from ’Reilly’s</li>
+    <li>Shop for groceries</li>
+    <li>Drive to El Portal</li>
+  </ul>
+
+  <h3>Day 5 – Tuesday March 31</h3>
+  <ul>
+    <li>Yosemite Valley</li>
+  </ul>
+
+  <h3>Day 6 – Wednesday April 01</h3>
+  <ul>
+    <li>Yosemite Valley</li>
+    <li>7pm leave for Fresno</li>
+    <li>Return snow chains to O’Reilly’s in Mariposa</li>
+    <li>Possible Tea in Mariposa</li>
+    <li>Back to Picadilly Inn</li>
+  </ul>
+
+  <h3>Day 7 – Thursday April 02</h3>
+  <ul>
+    <li>Drop off car at airport</li>
+    <li>Shuttle or walk to airport</li>
+    <li>Fly from Fresno to New York</li>
+    <li>Arrive in New York at LaGardia Airport</li>
+    <li>Uber XXL from airport to hotel</li>
+  </ul>
+
+  <h3>Day 8 – Friday April 03</h3>
+  <ul>
+    <li>Sightseeing in New York</li>
+  </ul>
+
+  <h3>Day 9 – Saturday April 04</h3>
+  <ul>
+    <li>Sightseeing in New York</li>
+  </ul>
+
+  <h3>Day 10 – Sunday April 05</h3>
+  <ul>
+    <li>Sightseeing in New York</li>
+  </ul>
+
+  <h3>Day 11 – Monday April 06</h3>
+  <ul>
+    <li>Sightseeing in New York</li>
+  </ul>
+
+  <h3>Day 12 – Tuesday April 07</h3>
+  <ul>
+    <li>Uber XXL from hotel to airport</li>
+    <li>Fly to Miami</li>
+    <li>Uber XXL to Hotel</li>
+  </ul>
+
+  <h3>Day 13 – Wednesday April 08</h3>
+  <ul>
+    <li>Sightseeing in Miami</li>
+    <li>2hr Sunset boat cruise</li>
+  </ul>
+
+  <h3>Day 14 – Thursday April 09</h3>
+  <ul>
+    <li>Uber to pick up hire car</li>
+    <li>Darren, Tanya, Nathan, Maya drive to Orlando</li>
+    <li>Brayden, Larissa more sightseeing in Miami</li>
+    <li>Jacinta and Rylah flying from New York to Orlando
+      <ul>
+        <li>Darren to pick them up from the airport</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 15 – Friday April 10</h3>
+  <ul>
+    <li>Darren, Tanya, Nathan, Maya, Jacinta, Rylah sightseeing and shopping in Orlando</li>
+    <li>Brayden, Larissa fly from Miami to Orlando
+      <ul>
+        <li>Darren to pick them up from the airport</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 16 – Saturday April 11</h3>
+  <ul>
+    <li>Tanya, Maya, Brayden, Larissa, Jacinta, Rylah sightseeing and shopping in Orlando</li>
+    <li>Darren and Nathan drive to Nasa</li>
+  </ul>
+
+  <h3>Day 17 – Sunday April 12</h3>
+  <ul>
+    <li>Disney Magic Kingdom
+      <ul>
+        <li>Darren, Tanya, Nathan, Maya, Brayden, Larissa drive to Disney</li>
+        <li>Jacinta, Rylah Uber to Disney</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 18 – Monday April 13</h3>
+  <ul>
+    <li>Disney Epcot
+      <ul>
+        <li>Darren, Tanya, Nathan, Maya, Brayden, Larissa drive to Disney</li>
+        <li>Jacinta, Rylah Uber to Disney</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 19 – Tuesday April 14</h3>
+  <ul>
+    <li>Disney Hollywood Studios
+      <ul>
+        <li>Darren, Tanya, Nathan, Maya, Brayden, Larissa drive to Disney</li>
+        <li>Jacinta, Rylah Uber to Disney</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 20 – Wednesday April 15</h3>
+  <ul>
+    <li>Disney Animal Kingdom
+      <ul>
+        <li>Darren, Tanya, Nathan, Maya, Brayden, Larissa drive to Disney</li>
+        <li>Jacinta, Rylah Uber to Disney</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 21 – Thursday April 16</h3>
+  <ul>
+    <li>Disney Epcot
+      <ul>
+        <li>Darren, Tanya, Nathan, Maya, Brayden, Larissa drive to Disney</li>
+        <li>Jacinta, Rylah Uber to Disney</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 22 – Friday April 17</h3>
+  <ul>
+    <li>Disney Magic Kingdom
+      <ul>
+        <li>Darren, Tanya, Nathan, Maya, Brayden, Larissa drive to Disney</li>
+        <li>Jacinta, Rylah Uber to Disney</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 23 – Saturday April 18</h3>
+  <ul>
+    <li>Brayden, Larissa fly to Las Vegas
+      <ul>
+        <li>Darren drive them to the airport early</li>
+      </ul>
+    </li>
+    <li>Darren, Tanya, Nathan, Maya fly to Las Vegas
+      <ul>
+        <li>Drive hire car to airport. Room enough for 4 people and luggage</li>
+      </ul>
+    </li>
+    <li>Jacinta, Rylah fly to ????
+      <ul>
+        <li>Not sure how they get to the airport. Will depend on their flight time????</li>
+      </ul>
+    </li>
+    <li><strong>Central Strip</strong>
+      <ul>
+        <li>M&M world</li>
+        <li>Fountains Of Bellagio (NIGHT)</li>
+        <li>Paris Las Vegas (NIGHT)</li>
+        <li>Eifel Tower Observation Deck (SUNSET/NIGHT)</li>
+        <li>New York-New York (NIGHT)</li>
+        <li>Luxor Hotel & Casino (EGYPT) (NIGHT)</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 24 – Sunday April 19</h3>
+  <ul>
+    <li>Tanya, Maya Wicked at the Sphere (16:30-????)</li>
+    <li>Darren and Nathan NAB (16:30-????)</li>
+    <li>Brayden, Larissa WWE</li>
+    <li>Cirque De Soleil (21:00-???)</li>
+    <li><strong>Central Strip</strong>
+      <ul>
+        <li>Excalibur Hotel & Casino</li>
+        <li>Hersheys Chocolate World</li>
+        <li>MGM Grand</li>
+        <li>Monorail to Bellagio (off at Horseshoe/Paris station, then there should be an underground walkway into the back on the whole Horeseshoe/Paris complex).Out front of Paris hotel, behind arc de triomphe, looking up to Eifel Tower is a great view.</li>
+        <li>Rainforest Cafe</li>
+        <li>WALK THROUGH CASINOS</li>
+        <li>Bellagio Conservatory</li>
+        <li>Cirus Du Seil</li>
+      </ul>
+    </li>
+    <li><strong>Northern Strip</strong>
+      <ul>
+        <li>Flamingo Wildlife Habitat</li>
+        <li>WICKED</li>
+        <li>Nab
+          <ul>
+            <li>guest pass code NS6942 or NS15225 during registration on the official NAB website to get a Free Exhibits Pass .</li>
+            <li>Post Produnction - North Hall
+              <ul>
+                <li>Black Magic Design N2505</li>
+                <li>Avid N2226</li>
+                <li>Adobe – usually near Avid</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 25 – Monday April 20</h3>
+  <ul>
+    <li>Brayden, Larissa WWE</li>
+    <li><strong>Northern Strip</strong>
+      <ul>
+        <li>Caesars Palace (Best Casino)</li>
+        <li>The Venetian</li>
+        <li>St. Mark’S Square</li>
+        <li>Grand Canal Shoppes (At The Venetian)</li>
+        <li>The Sphere (NIGHT)</li>
+      </ul>
+    </li>
+    <li><strong>Far Northern Strip</strong>
+      <ul>
+        <li>Stratosphere Tower</li>
+        <li>Pawn Stars</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h3>Day 26 – Tuesday April 21</h3>
+  <ul>
+    <li>Darren, Tanya, Nathan, Maya Uber to airport</li>
+    <li>Darren, Tanya, Nathan, Maya fly to Los Angeles
+      <ul>
+        <li>Fly Home to Melbourne</li>
+      </ul>
+    </li>
+    <li>Brayden, Larissa stay in Vegas</li>
+  </ul>
+</div>
+
+<div id="Flights" class="tabcontent">
+  <h3>Flight 1 – Melbourne to Los Angeles</h3>
+  <table class="card-table">
+    <tr><th>Passengers</th><td>Darren, Tanya, Nathan, Maya</td></tr>
+    <tr><th>Departure Date</th><td>March 27</td></tr>
+    <tr><th>Time</th><td>1:55pm</td></tr>
+    <tr><th>Flight No</th><td>FJ 934</td></tr>
+    <tr><th>Departure Terminal</th><td>x</td></tr>
+    <tr><th>Seats</th><td>37A, 37B, 37C, 37D</td></tr>
+    <tr><th>Stop At</th><td>Nadi, Fiji</td></tr>
+    <tr><th class="indented-th">Arrival Time</th><td>7:45pm</td></tr>
+    <tr><th class="indented-th">Arrival Terminal</th><td>x</td></tr>
+    <tr><th class="indented-th">Departure Time</th><td>9:40pm</td></tr>
+    <tr><th class="indented-th">Flight No</th><td>FJ 810</td></tr>
+    <tr><th class="indented-th">Departure Terminal</th><td>x</td></tr>
+    <tr><th class="indented-th">Seats</th><td>37A, 37B, 37C, 37D</td></tr>
+    <tr><th class="indented-th">Arrival Date</th><td>March 27</td></tr>
+    <tr><th class="indented-th">Arrival Time</th><td>12:50pm</td></tr>
+    <tr><th class="indented-th">Arrival Terminal</th><td>x</td></tr>
+  </table>
+
+  <h3>Flight 2 – Fresno to LaGaurdia, New York</h3>
+  <table class="card-table">
+    <tr><th>Passengers</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya</td></tr>
+    <tr><th>Date</th><td>April 2</td></tr>
+    <tr><th>Time</th><td>9:14am</td></tr>
+    <tr><th>Flight No</th><td>UA5787</td></tr>
+    <tr><th>Departure Terminal</th><td>x</td></tr>
+    <tr><th>Seats</th><td>19A ,19B, 20A, 20B, 20C, 20D</td></tr>
+    <tr><th>Stop At</th><td>Denver, Colorado</td></tr>
+    <tr><th class="indented-th">Arrival Time</th><td>12:26pm</td></tr>
+    <tr><th class="indented-th">Arrival Terminal</th><td>x</td></tr>
+    <tr><th class="indented-th">Departure Time</th><td>2:00pm</td></tr>
+    <tr><th class="indented-th">Flight No</th><td>UA1579</td></tr>
+    <tr><th class="indented-th">Departure Terminal</th><td>x</td></tr>
+    <tr><th class="indented-th">Seats</th><td>29A, 29B, 29C, 29D, 29E, 29F</td></tr>
+    <tr><th class="indented-th">Arrival Time</th><td>7:37pm</td></tr>
+    <tr><th class="indented-th">Arrival Terminal</th><td>x</td></tr>
+  </table>
+
+  <h3>Flight 3 – LaGaurdia, New York to Miami</h3>
+  <table class="card-table">
+    <tr><th>Passengers</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya</td></tr>
+    <tr><th>Date</th><td>April 7</td></tr>
+    <tr><th>Time</th><td>11:34am</td></tr>
+    <tr><th>Flight No</th><td>AA1445</td></tr>
+    <tr><th>Departure Terminal</th><td>B</td></tr>
+    <tr><th>Seats</th><td>23A, 23B, 23C, 23D, 23E, 23F</td></tr>
+    <tr><th>Arrival Time</th><td>2:59pm</td></tr>
+    <tr><th>Arrival Terminal</th><td>x</td></tr>
+  </table>
+
+  <h3>Flight 4 – Orlando to Las Vegas</h3>
+  <table class="card-table">
+    <tr><th>Passengers</th><td>Darren, Tanya, Nathan, Maya</td></tr>
+    <tr><th>Date</th><td>April 18</td></tr>
+    <tr><th>Time</th><td>11:40am</td></tr>
+    <tr><th>Flight No</th><td>AA2075</td></tr>
+    <tr><th>Departure Terminal</th><td>B</td></tr>
+    <tr><th>Seats</th><td>19E, 19F, 20E, 20F</td></tr>
+    <tr><th>Stop At</th><td>Dallas-Fort Worth, Texas</td></tr>
+    <tr><th class="indented-th">Arrival Time</th><td>1:40pm</td></tr>
+    <tr><th class="indented-th">Arrival Terminal</th><td>O</td></tr>
+    <tr><th class="indented-th">Departure Time</th><td>2:59pm</td></tr>
+    <tr><th class="indented-th">Flight No</th><td>AA2864</td></tr>
+    <tr><th class="indented-th">Departure Terminal</th><td>O</td></tr>
+    <tr><th class="indented-th">Seats</th><td>21E, 21F, 22E, 22F</td></tr>
+    <tr><th class="indented-th">Arrival Time</th><td>3:57pm</td></tr>
+    <tr><th class="indented-th">Arrival Terminal</th><td>1</td></tr>
+  </table>
+
+  <h3>Flight 5 – Las Vegas to Los Angeles</h3>
+  <table class="card-table">
+    <tr><th>Passengers</th><td>Darren, Tanya, Nathan, Maya</td></tr>
+    <tr><th>Date</th><td>April 21</td></tr>
+    <tr><th>Time</th><td>2:15pm</td></tr>
+    <tr><th>Flight No</th><td>DL2678</td></tr>
+    <tr><th>Departure Terminal</th><td>1</td></tr>
+    <tr><th>Seats</th><td>x</td></tr>
+    <tr><th>Arrival Time</th><td>3:31pm</td></tr>
+    <tr><th>Arrival Terminal</th><td>3</td></tr>
+  </table>
+
+  <h3>Flight 6 – Los Angeles to Melbourne</h3>
+  <table class="card-table">
+    <tr><th>Passengers</th><td>Darren, Tanya, Nathan, Maya</td></tr>
+    <tr><th>Departure Date</th><td>April 21</td></tr>
+    <tr><th>Time</th><td>09:50pm</td></tr>
+    <tr><th>Flight No</th><td>QF94</td></tr>
+    <tr><th>Departure Terminal</th><td>B</td></tr>
+    <tr><th>Seats</th><td>56E, 56F, 56H, 56J</td></tr>
+    <tr><th>Arrival Time</th><td>06:45am</td></tr>
+    <tr><th>Arrival Terminal</th><td>x</td></tr>
+  </table>
+</div>
+
+<div id="CarHire" class="tabcontent">
+  <h3>Los Angeles to Fresno</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>Chrysler Pacifica</td></tr>
+    <tr><th>Seats</th><td>7</td></tr>
+    <tr><th>Website</th><td>Expedia</td></tr>
+    <tr><th>Company</th><td>Budget</td></tr>
+    <tr><th>Insurance</th><td>Covered in rental</td></tr>
+    <tr><th>Phone No</th><td>+1 3102712079</td></tr>
+    <tr><th>Pickup Date</th><td>March 28</td></tr>
+    <tr><th>Pickup Time</th><td>8am</td></tr>
+    <tr><th>Pickup Address</th><td>9815 Wilshire Blvd</td></tr>
+    <tr><th>Dropoff Date</th><td>March 30</td></tr>
+    <tr><th>Dropoff Time</th><td>8am</td></tr>
+    <tr><th>Dropoff Address</th><td>9815 Wilshire Blvd</td></tr>
+  </table>
+
+  <h3>Los Angeles to Fresno</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>Ford Transit 12-Passenger Van or similar</td></tr>
+    <tr><th>Seats</th><td>12</td></tr>
+    <tr><th>Website</th><td>Expedia</td></tr>
+    <tr><th>Company</th><td>Budget</td></tr>
+    <tr><th>Insurance</th><td>Covered in rental</td></tr>
+    <tr><th>Phone No</th><td>+1 323 460 2175, 3102712079</td></tr>
+    <tr><th>Pickup Date</th><td>March 30</td></tr>
+    <tr><th>Pickup Time</th><td>8am</td></tr>
+    <tr><th>Pickup Address</th><td>9815 Wilshire Blvd</td></tr>
+    <tr><th>Dropoff Date</th><td>March 30</td></tr>
+    <tr><th>Dropoff Time</th><td>3:30pm</td></tr>
+    <tr><th>Dropoff Address</th><td>Fresno Yosemite Intl Airport, 5175 E Clinton Way</td></tr>
+  </table>
+
+  <h3>Fresno to Fresno</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>2022 Chevrolet Suburban</td></tr>
+    <tr><th>Seats</th><td>7</td></tr>
+    <tr><th>Website</th><td>https://www.fresnovanrental.com/affordable-van-rental-solutions</td></tr>
+    <tr><th>Company</th><td>Turo.com</td></tr>
+    <tr><th>Insurance</th><td>Included</td></tr>
+    <tr><th>Phone No</th><td></td></tr>
+    <tr><th>Pickup Date</th><td>March 30</td></tr>
+    <tr><th>Pickup Time</th><td>2pm</td></tr>
+    <tr><th>Pickup Address</th><td>Fresno Airport</td></tr>
+    <tr><th>Dropoff Date</th><td>April 2</td></tr>
+    <tr><th>Dropoff Time</th><td>7:30am</td></tr>
+    <tr><th>Dropoff Address</th><td>Fresno Airport</td></tr>
+  </table>
+
+  <h3>Miami and Orlando</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>CHRYSLER PACIFICA or similar</td></tr>
+    <tr><th>Seats</th><td>7</td></tr>
+    <tr><th>Website</th><td>Expedia</td></tr>
+    <tr><th>Company</th><td>Hertz</td></tr>
+    <tr><th>Insurance</th><td>Covered in rental</td></tr>
+    <tr><th>Phone No</th><td>+1 305 695 4183</td></tr>
+    <tr><th>Pickup Date</th><td>April 9</td></tr>
+    <tr><th>Pickup Time</th><td>10am</td></tr>
+    <tr><th>Pickup Address</th><td>Fontainebleau, 4441 Collins Avenue, Miami Beach</td></tr>
+    <tr><th>Dropoff Date</th><td>April 18</td></tr>
+    <tr><th>Dropoff Time</th><td>10am</td></tr>
+    <tr><th>Dropoff Address</th><td>Orlando Airport, 1 Airport Blvd, Orlando</td></tr>
+  </table>
+
+  <h3>Las Vegas Sightseeing</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>Chrysler Pacifica (1ST 2 OPTIONS), Chevrolet Suburban (3RD OPTION)</td></tr>
+    <tr><th>Seats</th><td>7</td></tr>
+    <tr><th>Website</th><td>
+      https://www.avis.com/en/reservation/review-and-book?dropoff_suggestion_type_code=AIRPORT&pickup_hour=07&pickup_location_region=NAM&pickup_minute=00&pickup_am_pm=AM&pickup_day=20&pickup_month=04&pickup_suggestion_type_code=AIRPORT&pickup_year=2026&residency_value=AU&return_hour=07&return_minute=00&return_am_pm=AM&return_day=21&return_month=04&return_year=2026&pickup_location_code=LAS&return_location_code=LAS&age=25&country=us&locale=en-US&brand=avis&price_rate_code=CG&vehicle_code=V<br><br>
+      https://www.economybookings.com/en/cars/driver?plc=4758&dlc=4758&py=2026&pm=4&pd=20&dy=2026&dm=4&dd=21&pt=0700&dt=0700&age=35&crcy=AUD&lang=en&cr=14&cCarId=-yZMuu8Rf0-SsJDgmpIS4uGc1eMEXt3ktfJVbqlOXcbsZ3TqpfvbATgjGWbn6h8XsUyEIx1eHQmg2uOy7ybnwg__&btag=kayak_direct_au&pos=124&highlightedType=selected&resultType=list-view&sort=popular-deals&kayakclickid=YTP7Aei7PpfCS8wIGuN2vA&car-id=-yZMuu8Rf0-SsJDgmpIS4uGc1eMEXt3ktfJVbqlOXcbsZ3TqpfvbATgjGWbn6h8XsUyEIx1eHQmg2uOy7ybnwg__&request-id=D0468B8110C72E7934D40CB9D7331B88694E06BD_0eb05c7798d44ce4b73f746c0bdc4f9b<br><br>
+      https://www.expedia.com.au/carsearch/details?selSort=TOTAL_PRICE_LOW_TO_HIGH&selCap=%5BSIX_OR_MORE%5D&date1=20%2F4%2F2026&date2=21%2F4%2F2026&time1=700AM&time2=700AM&dpln=178276&locn=Las+Vegas+%28and+vicinity%29%2C+Nevada%2C+United+States+of+America&piid=AQ0AVKX0KjUwVlRoGIb5NZbLavjCnI7in9MF41jMKsvolkQf8F8MOiIE1EcHrwukSxzOcc-jRW9Ae6FEhj_aSsJO70oARGjc03C9SaCX6Hdv8&dailyPriceShown=248.23&totalPriceShown=248.23&searchUrl=%2Fcarsearch%3Fdate1%3D20%252F4%252F2026%26date2%3D21%252F4%252F2026%26time1%3D700AM%26time2%3D700AM%26dpln%3D178276%26locn%3DLas%2BVegas%2B%2528and%2Bvicinity%2529%252C%2BNevada%252C%2BUnited%2BStates%2Bof%2BAmerica&period=daily&isOffAirport=true&isTravelApiSearch=true&avgCatPR=320.28&comparableDealsTkn=selCC%3A%5Bpremium%2C+suv%5D%23compCap%3A7%23compPR%3A248&showComparableDeals=true&isCaliforniaUser=false&offerSourceId=-4
+    </td></tr>
+    <tr><th>Company</th><td>Avis, Economy Bookings, Hertz</td></tr>
+    <tr><th>Insurance</th><td>All come with Insurance, but for reference - RentalCover.com - CDW USD$10/day, SLI USD$20/day</td></tr>
+    <tr><th>Pickup Date</th><td>April 20</td></tr>
+    <tr><th>Pickup Time</th><td>7am</td></tr>
+    <tr><th>Pickup Address</th><td>Las Vegas Airport</td></tr>
+    <tr><th>Dropoff Date</th><td>April 21</td></tr>
+    <tr><th>Dropoff Time</th><td>7 am</td></tr>
+    <tr><th>Dropoff Address</th><td>Las Vegas Airport</td></tr>
+  </table>
+</div>
+
+<div id="UBER" class="tabcontent">
+  <h3>La Guardia Airport to Holiday Inn Hotel</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>Uber XXL</td></tr>
+    <tr><th>Pickup at</th><td>Area G</td></tr>
+    <tr><th>Date</th><td>April 2</td></tr>
+    <tr><th>Time</th><td>7:59pm</td></tr>
+    <tr><th>Dropoff at</th><td>Holiday Inn Express Manhattan Times Square South</td></tr>
+    <tr><th>Cost USD</th><td>$105.54</td></tr>
+  </table>
+
+  <h3>Holiday Inn Hotel to La Guardia Airport</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>Uber XXL</td></tr>
+    <tr><th>Pickup at</th><td>Holiday Inn Express Manhattan Times Square South</td></tr>
+    <tr><th>Date</th><td>April 7</td></tr>
+    <tr><th>Time</th><td>9am</td></tr>
+    <tr><th>Dropoff at</th><td>La Guardia Airport</td></tr>
+    <tr><th>Cost USD</th><td>$80.13</td></tr>
+  </table>
+
+  <h3>Miami Airport to Miami Hotel</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>Uber XXL</td></tr>
+    <tr><th>Pickup at</th><td>Holiday Inn Express Manhattan Times Square South</td></tr>
+    <tr><th>Date</th><td>April 7</td></tr>
+    <tr><th>Time</th><td>2:59pm</td></tr>
+    <tr><th>Dropoff at</th><td>1208 Collins Ave</td></tr>
+    <tr><th>Cost USD</th><td>$63.36</td></tr>
+  </table>
+
+  <h3>Miami Hotel to Hire Car Pickup</h3>
+  <table class="card-table">
+    <tr><th>Vehicle</th><td>Uber electric</td></tr>
+    <tr><th>Pickup at</th><td>1208 Collins Ave</td></tr>
+    <tr><th>Date</th><td>April 9</td></tr>
+    <tr><th>Time</th><td>9:30am</td></tr>
+    <tr><th>Dropoff at</th><td>4441 Collins Ave</td></tr>
+    <tr><th>Cost USD</th><td>$15.98</td></tr>
+  </table>
+</div>
+
+<div id="Accommodation" class="tabcontent">
+  <h3>Los Angeles</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Booking.com</td></tr>
+    <tr><th>Confirmation number</th><td>5630018572</td></tr>
+    <tr><th>PIN code</th><td>7821</td></tr>
+    <tr><th>Name</th><td>Best Western Plus Sunset Plaza Hotel</td></tr>
+    <tr><th>Phone</th><td>+1 323 654 0750</td></tr>
+    <tr><th>Address</th><td>8400 Sunset Boulevard, West Hollywood</td></tr>
+    <tr><th>Date In</th><td>March 27</td></tr>
+    <tr><th>Time In</th><td>3pm</td></tr>
+    <tr><th>Date Out</th><td>March 30</td></tr>
+    <tr><th>Time Out</th><td>11am</td></tr>
+    <tr><th>Bedrooms</th><td>x</td></tr>
+    <tr><th>Beds</th><td>4</td></tr>
+    <tr><th>Showers</th><td>x</td></tr>
+    <tr><th>Toilets</th><td>x</td></tr>
+    <tr><th>Breakfast</th><td>Yes</td></tr>
+    <tr><th>Parking</th><td>USD $35 per day</td></tr>
+  </table>
+
+  <h3>El Portal</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Booking.com</td></tr>
+    <tr><th>Confirmation number</th><td>5835145313</td></tr>
+    <tr><th>PIN code</th><td>6148</td></tr>
+    <tr><th>Name</th><td>Yosemite View Lodge</td></tr>
+    <tr><th>Phone</th><td>+1 209 379 2681</td></tr>
+    <tr><th>Address</th><td>11136 Highway 140, El Portal</td></tr>
+    <tr><th>Date In</th><td>March 30</td></tr>
+    <tr><th>Time In</th><td>4pm</td></tr>
+    <tr><th>Date Out</th><td>April 1</td></tr>
+    <tr><th>Time Out</th><td>11am</td></tr>
+    <tr><th colspan="2">Room 1:</th></tr>
+    <tr><th class="indented-th">Bedrooms</th><td>1</td></tr>
+    <tr><th class="indented-th">Beds</th><td>2</td></tr>
+    <tr><th colspan="2">Room 2:</th></tr>
+    <tr><th class="indented-th">Bedrooms</th><td>1</td></tr>
+    <tr><th class="indented-th">Beds</th><td>2</td></tr>
+    <tr><th>Breakfast</th><td>No</td></tr>
+  </table>
+
+  <h3>Fresno</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Booking.com</td></tr>
+    <tr><th>Name</th><td>Piccadilly Inn Airport</td></tr>
+    <tr><th>Confirmation number</th><td>6716915319, 5593126206</td></tr>
+    <tr><th>PIN code</th><td>9651, 8448</td></tr>
+    <tr><th>Phone</th><td>+1 559 375 7760</td></tr>
+    <tr><th>Address</th><td>5115 East McKinley Avenue, Fresno</td></tr>
+    <tr><th>Date In</th><td>March 30</td></tr>
+    <tr><th>Time In</th><td>3pm</td></tr>
+    <tr><th>Date Out</th><td>April 2</td></tr>
+    <tr><th>Time Out</th><td>12pm</td></tr>
+    <tr><th colspan="2">Room 1:</th></tr>
+    <tr><th class="indented-th">Bedrooms</th><td>1</td></tr>
+    <tr><th class="indented-th">Beds</th><td>2</td></tr>
+    <tr><th colspan="2">Room 2:</th></tr>
+    <tr><th class="indented-th">Bedrooms</th><td>1</td></tr>
+    <tr><th class="indented-th">Beds</th><td>1</td></tr>
+    <tr><th>Breakfast</th><td>Not included, but available at the Charter Cafe</td></tr>
+  </table>
+
+  <h3>New York</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Booking.com</td></tr>
+    <tr><th>Confirmation number</th><td>5963453003</td></tr>
+    <tr><th>PIN code</th><td>0745</td></tr>
+    <tr><th>Name</th><td>Holiday Inn Express – Times Square South by IHG</td></tr>
+    <tr><th>Phone</th><td>+1 212 897 3388</td></tr>
+    <tr><th>Address</th><td>60 W 36th St, Manhattan</td></tr>
+    <tr><th>Date In</th><td>April 2</td></tr>
+    <tr><th>Time In</th><td>4pm</td></tr>
+    <tr><th>Date Out</th><td>April 7</td></tr>
+    <tr><th>Time Out</th><td>11am</td></tr>
+    <tr><th colspan="2">Room 1:</th></tr>
+    <tr><th class="indented-th">Bedrooms</th><td>1</td></tr>
+    <tr><th class="indented-th">Beds</th><td>2</td></tr>
+    <tr><th colspan="2">Room 2:</th></tr>
+    <tr><th class="indented-th">Bedrooms</th><td>1</td></tr>
+    <tr><th class="indented-th">Beds</th><td>2</td></tr>
+    <tr><th>Breakfast</th><td>Yes</td></tr>
+  </table>
+
+  <h3>Miami</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Airbnb</td></tr>
+    <tr><th>Confirmation code</th><td>HMFFKCSS48</td></tr>
+    <tr><th>Name</th><td>AZURE LUXURY SUITES LOFT 3 SOBE MIA</td></tr>
+    <tr><th>Host</th><td>Gaudy Sara</td></tr>
+    <tr><th>Checking In</th><td>Keypad, Please reach out to host for how to check in</td></tr>
+    <tr><th>Phone</th><td>+1 786 571 7273</td></tr>
+    <tr><th>Address</th><td>1208 Collins Avenue, Miami Beach</td></tr>
+    <tr><th>Date In</th><td>April 7</td></tr>
+    <tr><th>Time In</th><td>3pm</td></tr>
+    <tr><th>Date Out</th><td>April 9</td></tr>
+    <tr><th>Time Out</th><td>12pm</td></tr>
+    <tr><th>Bedrooms</th><td>2</td></tr>
+    <tr><th>Beds</th><td>x4</td></tr>
+    <tr><th>Showers</th><td>x</td></tr>
+    <tr><th>Toilets</th><td>x</td></tr>
+    <tr><th>Breakfast</th><td>No</td></tr>
+    <tr><th>Wifi</th><td>Details on website 48 hrs before check-in</td></tr>
+  </table>
+
+  <h3>Orlando</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Booking.com</td></tr>
+    <tr><th>Confirmation number</th><td>5487619792</td></tr>
+    <tr><th>PIN code</th><td>7957</td></tr>
+    <tr><th>Name</th><td>Cozy 4BR Disney vacation Home7-104</td></tr>
+    <tr><th>Phone</th><td>+1 407 269 7488</td></tr>
+    <tr><th>Address</th><td>2941 Lucayan Harbour Cir, Kissimmee</td></tr>
+    <tr><th>Date In</th><td>April 9</td></tr>
+    <tr><th>Time In</th><td>4pm – 11pm</td></tr>
+    <tr><th>Date Out</th><td>April 18</td></tr>
+    <tr><th>Time Out</th><td>10am</td></tr>
+    <tr><th>Bedrooms</th><td>4</td></tr>
+    <tr><th>Beds</th><td>2 doubles, 4 singles</td></tr>
+    <tr><th>Showers</th><td>x</td></tr>
+    <tr><th>Toilets</th><td>x</td></tr>
+    <tr><th>Breakfast</th><td>No</td></tr>
+    <tr><th>Parking</th><td>Free, Reservation not needed</td></tr>
+  </table>
+
+  <h3>Las Vegas</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Booking.com</td></tr>
+    <tr><th>Confirmation number</th><td>4720352991</td></tr>
+    <tr><th>PIN code</th><td>7718</td></tr>
+    <tr><th>Name</th><td>Excalibur</td></tr>
+    <tr><th>Phone</th><td>+1 800 933 7733</td></tr>
+    <tr><th>Address</th><td>3850 Las Vegas Boulevard South, Las Vegas Strip</td></tr>
+    <tr><th>Date In</th><td>April 18</td></tr>
+    <tr><th>Time In</th><td>3pm</td></tr>
+    <tr><th>Date Out</th><td>April 21</td></tr>
+    <tr><th>Time Out</th><td>11am</td></tr>
+    <tr><th>Bedrooms</th><td>1</td></tr>
+    <tr><th>Beds</th><td>2</td></tr>
+    <tr><th>Showers</th><td>x</td></tr>
+    <tr><th>Toilets</th><td>x</td></tr>
+    <tr><th>Breakfast</th><td>No</td></tr>
+    <tr><th>Parking</th><td>USD $20 per day. Reservation not needed</td></tr>
+  </table>
+</div>
+
+<div id="Attractions" class="tabcontent">
+  <h3>Universal Studios</h3>
+  <table class="card-table">
+    <tr><th>For</th><td>Nathan, Brayden</td></tr>
+    <tr><th>ORDER CONFIRMATION NUMBER</th><td>UH0000384JB</td></tr>
+    <tr><th>Tickets On</th><td>Email/PDF, Phone App</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Larissa, Maya</td></tr>
+    <tr><th>Website</th><td>booking.com</td></tr>
+    <tr><th>CONFIRMATION NUMBER</th><td>BK423705328744454</td></tr>
+    <tr><th>Pin</th><td>6089</td></tr>
+    <tr><th>Tickets On</th><td>Website, Phone App</td></tr>
+    <tr><th>Address</th><td>100 Universal City Plaza</td></tr>
+    <tr><th>Date</th><td>March 29</td></tr>
+  </table>
+
+  <h3>America The Beautiful</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Recreation.gov</td></tr>
+    <tr><th>Order number</th><td>0896985514</td></tr>
+    <tr><th>Tickets On</th><td>Phone App, Google Wallet</td></tr>
+  </table>
+
+  <h3>NBC Tour</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>thetouratnbcstudios.com</td></tr>
+    <tr><th>Confirmation Code</th><td>E0213A</td></tr>
+    <tr><th>Ticket Code</th><td>BJFDZV4HYP4O</td></tr>
+    <tr><th>Address</th><td>The Shop at NBC Studios, 30 Rockefeller Plaza</td></tr>
+    <tr><th>Tickets On</th><td>Website via Email, Phone app</td></tr>
+    <tr><th>For</th><td>Darren, Nathan</td></tr>
+    <tr><th>Date</th><td>April 03</td></tr>
+    <tr><th>Time</th><td>12:20pm</td></tr>
+    <tr><th>Instructions</th><td>Arrive 15 minutes prior to your scheduled start time</td></tr>
+  </table>
+
+  <h3>Top of the Rock</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>getyourguide.com</td></tr>
+    <tr><th>Booking reference</th><td>GYGX7NLVYH3B</td></tr>
+    <tr><th>Pin</th><td>L4xL#rn7</td></tr>
+    <tr><th>Address</th><td>30 Rockefeller Plaza</td></tr>
+    <tr><th>Tickets On</th><td>Website/PFD via Email, Phone app</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya</td></tr>
+    <tr><th>Date</th><td>April 03</td></tr>
+    <tr><th>Time</th><td>6:30pm</td></tr>
+    <tr><th>Instructions</th><td>Arrive 15 minutes prior to your scheduled start time (6:15pm). The main entrance to Top of the Rock is at 30 Rockefeller Plaza, on 50th Street between 5th and 6th Avenues. The entrance is marked by a red carpet.</td></tr>
+  </table>
+
+  <h3>2 Museum pass New York</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Klook.com</td></tr>
+    <tr><th>Booking reference ID</th><td>ZPR098153</td></tr>
+    <tr><th>Tickets On</th><td>Phone App</td></tr>
+    <tr><th>For</th><td>Darren, Nathan</td></tr>
+    <tr><th>Museum1</th><td>American Museum of Natural History</td></tr>
+    <tr><th>Address</th><td>200 Central Park West</td></tr>
+    <tr><th>Date</th><td>April 4</td></tr>
+    <tr><th>Museum2</th><td>911 General Admission</td></tr>
+    <tr><th>Address</th><td>180 Greenwich St</td></tr>
+    <tr><th>Date</th><td>April 6</td></tr>
+    <tr><th>Time</th><td>11:30am</td></tr>
+  </table>
+
+  <h3>McGees Pub</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>mcgeespubny.com</td></tr>
+    <tr><th>Tickets On</th><td>NA. Confirmation SMS</td></tr>
+    <tr><th>Address</th><td>240 West 55th Street (btwn Broadway and 8th Ave)</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya, Jacinta, Rylah, Cousin, Husband</td></tr>
+    <tr><th>Date</th><td>April 4</td></tr>
+    <tr><th>Time</th><td>1:30pm</td></tr>
+  </table>
+
+  <h3>New York Boat Cruise</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>getyourguide.com</td></tr>
+    <tr><th>Booking reference</th><td>GYG7VK56XR5V</td></tr>
+    <tr><th>Pin</th><td>nhEXTXtg</td></tr>
+    <tr><th>Address</th><td>83 North River Piers, W 42nd St</td></tr>
+    <tr><th>Tickets On</th><td>Website/PFD via Email, Phone app</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya</td></tr>
+    <tr><th>Date</th><td>April 04</td></tr>
+    <tr><th>Time</th><td>7pm</td></tr>
+    <tr><th>Instructions</th><td>Arrive 45 minutes prior to your scheduled start time (6:15pm). The boarding area is at Circle Line Sightseeing Cruises. Look for the dark green building with the Statue of Liberty on the roof</td></tr>
+  </table>
+
+  <h3>New York Yankees Baseball</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>ticketmaster.com</td></tr>
+    <tr><th>Confirmation number</th><td>31-29328/NY5</td></tr>
+    <tr><th>Address</th><td>Yankee Stadium — Bronx</td></tr>
+    <tr><th>Seats</th><td>Sec 208, Row 4, Seat 5 - 12</td></tr>
+    <tr><th>Tickets On</th><td>Website, Phone app</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya, Jacinta, Rylah</td></tr>
+    <tr><th>Date</th><td>April 05</td></tr>
+    <tr><th>Time</th><td>1:35pm</td></tr>
+  </table>
+
+  <h3>Six Broadway</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>broadwaydirect.com</td></tr>
+    <tr><th>Order ID</th><td>TF91JJ9</td></tr>
+    <tr><th>Tickets On</th><td>Website via Email</td></tr>
+    <tr><th>For</th><td>Tanya, Nathan, Maya</td></tr>
+    <tr><th>Date</th><td>April 5</td></tr>
+    <tr><th>Time</th><td>7pm</td></tr>
+  </table>
+
+  <h3>911 Museum Tour</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>911memorial.org</td></tr>
+    <tr><th>Reservation number</th><td>20260304-70646660</td></tr>
+    <tr><th>Tickets On</th><td>Email</td></tr>
+    <tr><th>For</th><td>Tanya, Jacinta, Rylah</td></tr>
+    <tr><th>Date</th><td>April 6</td></tr>
+    <tr><th>Time</th><td>11:30am</td></tr>
+  </table>
+
+  <h3>911 Museum General Admission</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>911memorial.org</td></tr>
+    <tr><th>Reservation number</th><td>20260304-70646660</td></tr>
+    <tr><th>Tickets On</th><td>Email</td></tr>
+    <tr><th>For</th><td>Maya</td></tr>
+    <tr><th>Date</th><td>April 6</td></tr>
+    <tr><th>Time</th><td>11:30am</td></tr>
+  </table>
+
+  <h3>Miami Boat Cruise</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>GetYourGuide.com</td></tr>
+    <tr><th>Booking reference</th><td>GYG99687M72G</td></tr>
+    <tr><th>Pin</th><td>dZwgJSC2</td></tr>
+    <tr><th>Address</th><td>401 Biscayne Blvd, Miami</td></tr>
+    <tr><th>Tickets On</th><td>Website/PDF via Email, Phone app</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya</td></tr>
+    <tr><th>Date</th><td>April 08</td></tr>
+    <tr><th>Time</th><td>7:30pm</td></tr>
+  </table>
+
+  <h3>NASA</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>kennedyspacecenter.com</td></tr>
+    <tr><th>Confirmation Number</th><td>20251225-16593469</td></tr>
+    <tr><th>Order Number</th><td>1378169</td></tr>
+    <tr><th>Address</th><td>Space Commerce Way, Merritt Island</td></tr>
+    <tr><th>Date</th><td>April 11</td></tr>
+    <tr><th>Ticket1</th><td>1 Day Admission</td></tr>
+    <tr><th>Time</th><td>9am??</td></tr>
+    <tr><th>Ticket2</th><td>KSC Explore Tour</td></tr>
+    <tr><th>Time</th><td>10am</td></tr>
+    <tr><th>Instructions</th><td>Upon arrival to Kennedy Space Center Visitor Complex, go directly to the turnstiles at the main entrance. Scan the barcode on your admission ticket or annual pass at the turnstile and once verified, you will be admitted. This ticket is only valid for the date selected. Once in the visitor complex, follow the appropriate signs to the bus boarding area. Please arrive at the designated boarding area at least 15 minutes before departure time.</td></tr>
+    <tr><th>Ticket3</th><td>Astropass (photos)</td></tr>
+    <tr><th>Instructions</th><td>Redeem you Astropass voucher/ticket at the Docking Station Photo Lab outside the Space Shuttle Atlantis building.</td></tr>
+    <tr><th>Address</th><td>401 Biscayne Blvd, Miami</td></tr>
+    <tr><th>Tickets On</th><td>Email, Phone app</td></tr>
+    <tr><th>For</th><td>Darren, Nathan</td></tr>
+  </table>
+
+  <h3>DisneyWorld</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>attractiontickets.com</td></tr>
+    <tr><th>Order ID</th><td>2998671</td></tr>
+    <tr><th>Tickets On</th><td>Email, Disney App</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Larissa, Brayden, Maya</td></tr>
+  </table>
+
+  <h3>Cinderella's Royal</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>disneyworld.disney.go.com</td></tr>
+    <tr><th>Confirmation Number</th><td>356047773496</td></tr>
+    <tr><th>Tickets On</th><td>Disney App</td></tr>
+    <tr><th>For</th><td>Tanya, Maya, Jacinta, Rylah</td></tr>
+    <tr><th>Date</th><td>April 17</td></tr>
+    <tr><th>Time</th><td>8:20pm</td></tr>
+  </table>
+
+  <h3>Eiffel Tower Observation Deck</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>Klook.com</td></tr>
+    <tr><th>Booking reference ID</th><td>GHV589674</td></tr>
+    <tr><th>Order Number</th><td>20260305103227038306</td></tr>
+    <tr><th>Address</th><td>3655 Las Vegas Blvd</td></tr>
+    <tr><th>Tickets On</th><td>Email, Phone app</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Maya</td></tr>
+    <tr><th>Date</th><td>April 18</td></tr>
+    <tr><th>Time</th><td>12pm-12am, but get there just before sunset</td></tr>
+  </table>
+
+  <h3>Cirque du Soleil</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>vegas.com</td></tr>
+    <tr><th>Confirmation Number</th><td>VCWS-004CVNAW</td></tr>
+    <tr><th>Address</th><td>O Theatre, Bellagio, Las Vegas, Nevada, 89109</td></tr>
+    <tr><th>Tickets On</th><td>Email, Google Wallet</td></tr>
+    <tr><th>For</th><td>Darren, Tanya, Nathan, Maya</td></tr>
+    <tr><th>Date</th><td>April 19</td></tr>
+    <tr><th>Time</th><td>9pm</td></tr>
+  </table>
+
+  <h3>NAB Las Vegas</h3>
+  <table class="card-table">
+    <tr><th>Website</th><td>nabshow.com</td></tr>
+    <tr><th>Address</th><td>Las Vegas Convention Center, 3150 Paradise Road, Las Vegas</td></tr>
+    <tr><th>Tickets On</th><td>Email/PDF, Phone app</td></tr>
+    <tr><th>Instructions</th><td>Step 1: Head to any NAB Show badge printing or express registration counter. Step 2: Scan this QR Code, Search by Name or Registration ID. Step 3: Click Print (Valid photo ID will be required).</td></tr>
+    <tr><th>For</th><td>Darren, Nathan</td></tr>
+    <tr><th>Date</th><td>April 19</td></tr>
+  </table>
+</div>
+
+<div id="Media" class="tabcontent">
+  <h3>Photo / Video File Transfers</h3>
+  
+  <h4>Insta360 Video Files to SSD</h4>
+  <ol>
+    <li>Connect Insta360 camera to phone via USB-C</li>
+    <li>Using the File Manager app, copy files off the camera to a folder (Movies) on the phone.</li>
+    <li>The phone may only have about 150GB free, so may have to copy files in a couple of goes.</li>
+    <li>Disconnect the camera from the phone.</li>
+    <li>Connect the OTG USB hub to the phone (USB-C).</li>
+    <li>Connect the SSD to the USB hub.</li>
+    <li>Using the File Manager app, copy files from the (Movies) folder on the phone to the SSD.</li>
+    <li>Confirm the files are definitely on the SSD.</li>
+    <li>Possibly copy the files to a second SSD.</li>
+    <li>Confirm the files are definitely on the second SSD.</li>
+    <li>Using the File Manager app, delete the files from the phone.</li>
+    <li>Turn on the Camera and delete the video files from that.</li>
+  </ol>
+
+  <h4>Phone Photo / Video Files to SSD</h4>
+  <ol>
+    <li>Connect the OTG USB hub to the phone (USB-C).</li>
+    <li>Connect the SSD to the USB hub.</li>
+    <li>Using the File Manager app, copy photo and video files from the phone to the SSD.</li>
+    <li>Confirm the files are definitely on the SSD.</li>
+    <li>Possibly copy the files to a second SSD.</li>
+    <li>Confirm the files are definitely on the second SSD.</li>
+    <li>Leave the Photo / Video files on the phone unless I need to free up space.</li>
+    <li>If so, using the File Manager app, delete the files from the phone.</li>
+  </ol>
+</div>
+
+<script>
+let currentTabId = 'Itinerary';
+const scrollPositions = {};
+
+function openTab(evt, tabName) {
+  scrollPositions[currentTabId] = window.scrollY;
+
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+  tablinks = document.getElementsByClassName("tablinks");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" active", "");
+  }
+  
+  document.getElementById(tabName).style.display = "block";
+  evt.currentTarget.className += " active";
+  
+  currentTabId = tabName;
+  window.scrollTo(0, scrollPositions[tabName] || 0);
+}
+
+document.getElementById("defaultOpen").click();
+
+// Long press to copy logic
+let pressTimer;
+
+function copyCellText(cell) {
+  if (!navigator.clipboard) {
+    alert("Clipboard API not supported or restricted locally. Text: " + cell.innerText);
+    return;
+  }
+  navigator.clipboard.writeText(cell.innerText).then(() => {
+    const origBg = cell.style.backgroundColor;
+    cell.style.transition = 'background-color 0.2s';
+    cell.style.backgroundColor = '#a8e6cf';
+    setTimeout(() => {
+      cell.style.backgroundColor = origBg;
+      setTimeout(() => cell.style.transition = '', 200);
+    }, 400);
+  }).catch(err => {
+    alert("Copy failed: " + err);
+  });
+}
+
+document.querySelectorAll('.card-table td, .card-table th').forEach(cell => {
+  cell.addEventListener('touchstart', (e) => {
+    pressTimer = window.setTimeout(() => copyCellText(cell), 600);
+  }, {passive: true});
+  
+  cell.addEventListener('touchend', () => window.clearTimeout(pressTimer));
+  cell.addEventListener('touchmove', () => window.clearTimeout(pressTimer));
+  
+  cell.addEventListener('mousedown', (e) => {
+    pressTimer = window.setTimeout(() => copyCellText(cell), 600);
+  });
+  
+  cell.addEventListener('mouseup', () => window.clearTimeout(pressTimer));
+  cell.addEventListener('mouseleave', () => window.clearTimeout(pressTimer));
+});
+</script>
+</body>
+</html>

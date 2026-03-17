@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="NYC Trip">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>NYC Master Schedule</title>
+    <link rel="apple-touch-icon" href="https://emojiisland.com/cdn/shop/products/Statue_of_Liberty_Emoji_Icon_see_desc_large.png?v=1571606116">
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --text-color: #333;
+            --border-color: #ddd;
+            --btn-red: #ff4d4d;
+            --btn-green: #28a745;
+            --status-bg-neutral: #6c757d;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex; flex-direction: column;
+            height: 100vh;
+        }
+        #status-bar {
+            background-color: var(--status-bg-neutral);
+            color: white; padding: 15px; text-align: center;
+            font-size: 1.5rem; font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        #status-label {
+            font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 4px; display: block;
+        }
+        .tab-container {
+            display: flex; background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 90;
+        }
+        .tab {
+            flex: 1; padding: 12px 0; text-align: center;
+            background: #eee; border: none; cursor: pointer;
+            font-weight: 600;
+        }
+        .tab.active {
+            background: #fff; border-bottom: 3px solid #007bff;
+            color: #007bff;
+        }
+        #content-area {
+            flex: 1; overflow-y: auto; 
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 100px; 
+        }
+        .day-view { display: none; }
+        .day-view.active { display: block; }
+        .row {
+            display: flex; border-bottom: 1px solid var(--border-color);
+            background: white; min-height: 70px; 
+        }
+        .log-btn-container {
+            flex: 0 0 70px; display: flex;
+            justify-content: center; align-items: center;
+            border-right: 1px solid var(--border-color);
+        }
+        .log-btn {
+            width: 50px; height: 45px; border: none;
+            border-radius: 6px; background-color: var(--btn-red);
+            color: white; font-weight: bold; font-size: 0.85rem;
+        }
+        .log-btn.completed { background-color: var(--btn-green); }
+        .row-data {
+            flex: 1; padding: 10px 12px;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-start;
+        }
+        .name-badge {
+            display: inline-block; font-size: 0.85rem; font-weight: 700;
+            padding: 3px 8px; border-radius: 4px; margin-bottom: 6px;
+        }
+        .location-main {
+            font-size: 1rem; font-weight: 600; color: #000;
+            line-height: 1.3; word-wrap: break-word;
+        }
+        .notes-text {
+            font-size: 0.85rem; color: #666; line-height: 1.3;
+            margin-top: 4px; margin-bottom: 4px;
+            white-space: pre-wrap; word-wrap: break-word;
+        }
+        .time-box {
+            display: flex; gap: 20px; font-size: 0.85rem;
+            color: #555; margin-top: 4px; 
+        }
+        .time-item span { font-weight: bold; color: #333; }
+        #footer {
+            position: fixed; bottom: 0; width: 100%;
+            background: #fff; padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .reset-btn {
+            width: 80%; padding: 12px; background-color: #444;
+            color: white; border: none; border-radius: 8px; font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div id="status-bar">
+    <span id="status-label">Status</span>
+    <div id="status-timer">00:00:00</div>
+</div>
+
+<div class="tab-container">
+    <button class="tab active" onclick="openDay('Fri')">Fri</button>
+    <button class="tab" onclick="openDay('Sat')">Sat</button>
+    <button class="tab" onclick="openDay('Sun')">Sun</button>
+    <button class="tab" onclick="openDay('Mon')">Mon</button>
+</div>
+
+<div id="content-area">
+    <div id="Fri" class="day-view active"></div>
+    <div id="Sat" class="day-view"></div>
+    <div id="Sun" class="day-view"></div>
+    <div id="Mon" class="day-view"></div>
+</div>
+
+<div id="footer">
+    <button class="reset-btn" onclick="resetCurrentDay()">Reset All Logs (Day)</button>
+</div>
+
+<script>
+    function toProperCase(str) {
+        if (!str) return "";
+        return str.toLowerCase().replace(/(^\w|\s\w)/g, m => m.toUpperCase());
+    }
+
+    const scheduleData = {
+        Fri: [
+            { names: null, rgb: null, loc: "BREAKFAST", in: "7:30", out: "8:00", notes: "" },
+            { names: null, rgb: null, loc: "EMPIRE STATE BUILDING VIEWING", in: "8:00", out: "8:30", notes: "FROM HOTEL, TO CNR 36TH & 5TH (END OF STREET) AND THEN DOWN 5TH TO 31ST. REALLY GOOD VIEWS OF EMPIRE STATE BUILDING, ALSO WALK RIGHT UNDER IT" },
+            { names: null, rgb: null, loc: "SUBWAY TO Roosevelt Island", in: "8:30", out: "9:10", notes: "" },
+            { names: null, rgb: null, loc: "WALK ALONG EDGE OF ISLAND", in: "9:10", out: "9:40", notes: "GREAT LONG VIEWS OF MANHATTAN" },
+            { names: null, rgb: null, loc: "Roosevelt Island Tram to manhattan", in: "9:40", out: "10:00", notes: "" },
+            { names: null, rgb: null, loc: "BLOOMINGDALES SHOPPING CENTRE", in: "10:00", out: "11:00", notes: "(OPENS AT 10AM I THINK)" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "SUBWAY TO JOES PIZZA (OR LOS TACOS NEAR MSG)", in: "10:30", out: "11:15", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "WALK FROM BLOOMINGDALES TO PARK EV 57TH, DOWN PARK AVE TO 53RD", in: "11:00", out: "11:30", notes: "" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "LUNCH AT JOES PIZZA OR LOS TACOS", in: "11:15", out: "12:00", notes: "" },
+            { names: "TANYA", rgb: "120, 33, 112", loc: "SUBWAY TO LUNCH (JOES PIZZA OR LOS TACOS??)", in: "11:30", out: "12:00", notes: "" },
+            { names: "DARREN NATHAN", rgb: "97, 203, 243", loc: "WALK TO NBC", in: "11:30", out: "11:50", notes: "RADIO CITY ON NEXT CORNER AS WELL" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "LUNCH", in: "12:00", out: "12:30", notes: "" },
+            { names: "DARREN NATHAN", rgb: "97, 203, 243", loc: "NBC TOUR", in: "12:20", out: "14:00", notes: "STARTS 1T 12:20, BUT WANT TO BE THERE BY AT LEAST 12:00" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "WALK TO MADISON SQUARE GARDEN", in: "12:00", out: "12:30", notes: "(COULD TAKE SUBWAY)" },
+            { names: "TANYA", rgb: "120, 33, 112", loc: "LIBERTY BAGELS", in: "12:40", out: "13:10", notes: "" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "MADISON SQUARE GARDEN TOUR", in: "13:00", out: "14:00", notes: "" },
+            { names: "TANYA", rgb: "120, 33, 112", loc: "MACYS", in: "13:20", out: "15:00", notes: "" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "LIBERTY BAGELS AND/OR 7TH ST BURGERS", in: "14:00", out: "14:30", notes: "" },
+            { names: "DARREN NATHAN", rgb: "97, 203, 243", loc: "WALK FROM NBC TO LIBERTY BAGELS", in: "14:00", out: "14:15", notes: "" },
+            { names: "DARREN NATHAN", rgb: "97, 203, 243", loc: "LIBERTY BAGEL", in: "14:15", out: "14:45", notes: "ON THE WAY TO BARNES AND NOBLE, BUT THE MAY BE OUT OF STOCK BY THEN" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "MACYS", in: "14:30", out: "15:00", notes: "CATCH UP WITH OTHERS" },
+            { names: "DARREN NATHAN", rgb: "97, 203, 243", loc: "WALK TO BARNES AND NOBLE", in: "14:45", out: "14:50", notes: "" },
+            { names: "DARREN NATHAN", rgb: "97, 203, 243", loc: "BARNES AND NOBLE", in: "14:50", out: "15:10", notes: "" },
+            { names: "TANYA BRAYDEN LARISSA", rgb: "255, 0, 0", loc: "SUBWAY TO GRAND CENTRAL STATION", in: "15:00", out: "15:35", notes: "" },
+            { names: "DARREN NATHAN", rgb: "97, 203, 243", loc: "WALK FROM BARNES AND NOBLE  TO GRAND CENTRAL STATION", in: "15:10", out: "15:25", notes: "TO MEET BACK UP WITH OTHERS" },
+            { names: null, rgb: null, loc: "GRAND CENTRAL STATION", in: "15:35", out: "16:45", notes: "" },
+            { names: null, rgb: null, loc: "WALK ALONG PARK & 5TH AVENUES AND BACK TO TOP OF THE ROCK", in: "16:45", out: "18:15", notes: "FROM GRAND CENTRAL GET ONTO PARK AVE\n***COULD GO VIA 44TH & 3RD FOR GREAT VIEW OF CHRYSLER BUILDER AND OTHER SKYSCAPERS***\nALONG PARK AVE TO 57TH\nLEFT INTO 57TH UP TO 5TH AVE\nLOUIS VUITTON SUITCASE BUILDING CNR 57TH & 5TH\nDOWN 5TH\nTRUMP TOWER ON CNR 56TH\nST PATS CATHEDRAL ON THE CORNER OF 51ST\nDOWN TO SAKS ON 5TH, BETWEEN 50TH AND 49TH - GREAT VIEW OF ROCKEFELLAR BUILDING FROM THERE\nTURN RIGH INTO 50TH TO TOP OF THE ROCK (RADIO CITY ON NEXT CORNER AS WELL 6TH/50TH)" },
+            { names: null, rgb: null, loc: "TOP OF THE ROCK", in: "18:30", out: "20:00", notes: "" }
+        ],
+        Sat: [
+            { names: null, rgb: null, loc: "BREAKFAST", in: "7:30", out: "8:00", notes: "" },
+            { names: "TANYA", rgb: "216, 109, 205", loc: "SUBWAY TO Rockefeller Centre", in: "8:00", out: "8:30", notes: "" },
+            { names: "DARREN NATHAN", rgb: "68, 179, 225", loc: "WALK ALONG SOME BIG CITY BLOCKS", in: "8:00", out: "8:45", notes: "FROM HOTEL WALK ALONG 36TH TO 7TH\nALONG 7TH TO 40TH\nALONG 40TH TO 8TH\nALONG 8TH TO 42ND\nALONG 42ND TO 7TH\nALONG 7TH TO 43RD" },
+            { names: "TANYA", rgb: "216, 109, 205", loc: "Rockefeller Centre", in: "8:30", out: "10:00", notes: "" },
+            { names: "DARREN NATHAN", rgb: "68, 179, 225", loc: "SUBWAY TO AMERICAN MUSEUM OF NATURAL HISTORY", in: "8:45", out: "9:30", notes: "" },
+            { names: "DARREN NATHAN", rgb: "68, 179, 225", loc: "AMERICAN MUSEUM OF NATURAL HISTORY", in: "10:00", out: "10:45", notes: "***ENTER VIA THE ROSE CENTRE OFF 81ST STREET.***\n1:Take the lifts directly to the 4th floor.\n2: Exit the elevator into the Wallach Orientation Center. The Titanosaur (122 feet long) is located here.\n3: Follow the black line on the floor into the Hall of Saurischian Dinosaurs. Walk down the center aisle to see the Apatosaurus and the Tyrannosaurus Rex.\n4: Cross the corridor into the Hall of Ornithischian Dinosaurs. See the Stegosaurus, Triceratops, and the Anatotitan.\n5: Turn around and backtrack through the T-Rex hall to the elevators. Take them back to the 2nd Floor exit.\n6: Level 2, the Theodore Roosevelt Rotunda. View the Barosaurus (the world's tallest freestanding dinosaur mount) and the Allosaurus right in the center of this hall." },
+            { names: "TANYA", rgb: "216, 109, 205", loc: "SUBWAY TO AMERICAN MUSEUM OF NATURAL HISTORY", in: "10:00", out: "10:45", notes: "" },
+            { names: null, rgb: null, loc: "WALK IN CENTRAL PARK", in: "10:45", out: "13:30", notes: "CROSS 79TH TRAVERSE\nPAST SWEDISH COTTAGE\nPAST ROMEO AND JULIET\nONTO GREAT LAWN PATH AT 7O'CLOCK ON THE PATH\nAS WE GET TO 6 O'CLOCK ON THE PATH SHOILD HAVE GOOD VIEW OF BELVEDERE CASTLE\nAT 5 O'CLOCK ON THE PATH, TURN RIGHT AND HEAD TO THE OBELISK\nFROM THE OBELISK HEAD AROUND TO THE FRONT OF THE METRO MUSEUM OF ART\nFROM THE MUSEUM OF ART, AT THE PATH NEAR THE CORNER OF 79TH AND 5TH, HEAD TO THE BOATHOUSE\nFROM THE BOATHOUSE HEAD TO THE BETHESDA TERRACE\nFROM THE TERRACE, TAKE THE PATH NEAR THE NORTH/WEST CORNER THAT LOOPS AROUND TO CHERRY HILL\nFROM CHERRY HILL TAKE OTHER PATH BACK TO BETHESDA TERRACE\nFROM THE TERRACE WALK THROUGH THE TUNNEL, UNDER 79TH , SO THE START OF THE MALL\nZIG ZAG AROUND THAT FIRST AREA, PAST THE BANDSHELL\nFROM THE BANDSHELL GET ON TO THE MAIN MALL PATH\nWALK THE WHOLE WAY DOWN THE MALL\nWALK PAST THE COLUMBO STATUE AND GET TO THE PATH GOING PAST THE DAIRY VISITOR CENTER\nTAKE THAT PATH TO THE CENTRAL PARK CAROUSEL THEN TURN LEFT\nTAKE THE PATH DOWN TO THE DIP ARCHWAY\nTHEN ONTO CORNER OF WEST DRIVE AND 59TH\nDOWN 7TH TO 55TH\nALONG 55TH FOR 1.5 BLOCKS TO MCGEES PUB" },
+            { names: null, rgb: null, loc: "LUNCH AT MCGEES PUB", in: "13:30", out: "14:30", notes: "" },
+            { names: null, rgb: null, loc: "WALK TO EMPIRE HOTEL", in: "14:30", out: "14:50", notes: "" },
+            { names: null, rgb: null, loc: "EMPIRE HOTEL", in: "14:50", out: "15:10", notes: "" },
+            { names: null, rgb: null, loc: "SUBWAY OR BUS TO THE B&H PHOTO", in: "15:10", out: "15:50", notes: "" },
+            { names: null, rgb: null, loc: "B&H PHOTO", in: "15:50", out: "16:05", notes: "" },
+            { names: null, rgb: null, loc: "WALK TO THE VESSEL", in: "16:05", out: "16:20", notes: "" },
+            { names: null, rgb: null, loc: "THE VESSEL", in: "16:20", out: "16:40", notes: "" },
+            { names: null, rgb: null, loc: "WALK TO NIGHT CRUISE", in: "16:40", out: "17:20", notes: "" },
+            { names: null, rgb: null, loc: "NIGHT CRUISE", in: "18:15", out: "21:00", notes: "" },
+            { names: null, rgb: null, loc: "UBER XL TO 7TH ST BURGERS", in: "21:00", out: "21:30", notes: "" },
+            { names: null, rgb: null, loc: "7TH ST BURGERS", in: "21:30", out: "10:00", notes: "" },
+            { names: null, rgb: null, loc: "WALK BACK TO HOTEL", in: "10:00", out: "10:15", notes: "" }
+        ],
+        Sun: [
+            { names: null, rgb: null, loc: "BREAKFAST", in: "7:30", out: "8:00", notes: "" },
+            { names: null, rgb: null, loc: "HAVE A REST AND ENJOY EASTER SUNDAY MORNING", in: "8:00", out: "9:00", notes: "" },
+            { names: null, rgb: null, loc: "SUBWAY TO TAYLOR SWIFT HOUSE CORNELIA ST", in: "9:00", out: "9:30", notes: "" },
+            { names: null, rgb: null, loc: "TAYLOR SWIFT HOUSE CORNELIA ST", in: "9:30", out: "9:40", notes: "" },
+            { names: null, rgb: null, loc: "WALK TO FRIENDS APARTMENT", in: "9:40", out: "9:50", notes: "" },
+            { names: null, rgb: null, loc: "FRIENDS APERTMENT BUILDING", in: "9:50", out: "10:00", notes: "" },
+            { names: null, rgb: null, loc: "SUBWAY TO MONKS CAFÉ", in: "10:00", out: "10:50", notes: "" },
+            { names: null, rgb: null, loc: "MONKS CAFÉ", in: "10:50", out: "11:05", notes: "" },
+            { names: null, rgb: null, loc: "SUBWAY TO YANKEE STADIUM", in: "11:05", out: "11:55", notes: "" },
+            { names: null, rgb: null, loc: "GET INTO THE STADIUM", in: "11:55", out: "12:10", notes: "" },
+            { names: null, rgb: null, loc: "YANKEE STADIUM BASEBALL GAME", in: "12:10", out: "16:30", notes: "" },
+            { names: "TANYA NATHAN MAYA", rgb: "228, 158, 221", loc: "SUBWAY TO THEATRE AREA", in: "16:30", out: "18:00", notes: "" },
+            { names: "TANYA NATHAN MAYA", rgb: "228, 158, 221", loc: "DINNER", in: "18:00", out: "18:45", notes: "Junior's Restaurant & Bakery (JOIN WAITLIST ON WEBSIDE WHILE ON SUBWAY)\nTHE SHAKE SHAKE\nCARVE CAFÉ AND PIZZA\nTIMES SQUARE DINER & GRILL" },
+            { names: "TANYA NATHAN MAYA", rgb: "228, 158, 221", loc: "WALK  TO SIX MUSICAL", in: "18:45", out: "18:50", notes: "LENA HORNE THEATRE" },
+            { names: "TANYA NATHAN MAYA", rgb: "228, 158, 221", loc: "SIX BROADWAY", in: "19:00", out: "20:30", notes: "" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "SUBWAY TO PIER 17", in: "17:45", out: "18:30", notes: "" },
+            { names: "DARREN", rgb: "166, 201, 236", loc: "SUBWAY TO PIER 57", in: "17:45", out: "18:30", notes: "25 11th Avenue\nIF NOT THEN 230 FIFTH, 1150 Broadway (On Broadway between 26th and 27th streets)" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "TEA AT PIER 17", in: "18:30", out: "", notes: "" },
+            { names: null, rgb: null, loc: "TEA AT PIER 57", in: "18:30", out: "19:45", notes: "" },
+            { names: "DARREN", rgb: "166, 201, 236", loc: "SUBWAY TO THEATRE", in: "19:45", out: "20:30", notes: "PICK UP TANYA NATHAN MAYA FROM BROADWAY SHOW" }
+        ],
+        Mon: [
+            { names: null, rgb: null, loc: "SUBWAY TO DUMBO", in: "5:30", out: "6:30", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "MANHATTAN  BRIDGE PHOTO SPOT", in: "6:30", out: "6:45", notes: "CNR WATER & WASHINGTON" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "WALK TO MANHATTAN BRIDGE LOOKOUT", in: "6:45", out: "6:50", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "PHOTO OF MANHATTAN BRIDGE WITH BROOKLYN BRIDGE AND MANHATTAN IN BACKGROUND", in: "6:50", out: "7:05", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "WALK TO JANES CAROUSEL", in: "7:05", out: "7:10", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "PHOTO OF BROOKLYN BRIDGE", in: "7:10", out: "7:30", notes: "" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "WALK OVER BROOKLYN BRIDGE TO MANHATTAN", in: "6:30", out: "7:30", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "EMPIRE STORES", in: "8:00", out: "8:45", notes: "FOR BREAKFAST AND THE VIEW OF BRIDGE/MANHATTAN" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "WALK OVER BROOKLYN BRIDGE BACK TO MANHATTAN", in: "8:45", out: "10:00", notes: "" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "BROOKLYN/CONEY ISLAND", in: "11:00", out: "16:30", notes: "BUT WILL MISS WORLD TRADE CENTRE\nRIDES WILL NOT BE OPERATING AT CONEY ISLAND" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "1 POLICE PLAZA", in: "10:00", out: "11:15", notes: "WALK OFF BRIDGE FOLLOWING CURVE TO THE RIGHT (DON’T TAKE STAIRS DOWN).\nWALK UP TO MUNICIPAL BUILDING WITH GIANT ARCHWAY WALKTHROUGHS.\nWALK THROUGH ARCHES AND CONTINUE ON TO NYPD.\nMAY ONLY GET TO THE SECURITY GATE" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "FEDERAL AND SUPREME COURTS", in: "10:00", out: "11:15", notes: "HEAD BACK TOWARDS THE ARCHES, BUT VEER OFF TO THE RIGHT DOWN ST ANDREWS PLAZA TO THE COUTHOUSES" },
+            { names: null, rgb: null, loc: "STATE OFFICE BUILDING", in: "10:00", out: "11:15", notes: "STAY ON CENTRE ST, CROSSING WORTH ST" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "LAW & ORDER SVU PRECINCT", in: "10:00", out: "11:15", notes: "DOUBLE BACK ALONG CENTRS ST, TURN RIGHT INTO CHAMBERS ST" },
+            { names: null, rgb: null, loc: "CITY HALL", in: "10:00", out: "11:15", notes: "IS OPPOSITE PRECINDT IN CHAMBERS ST.\nWALK BACK AROUND CENTRE ST, LOOKING AT CITY HALL ON RIGHT" },
+            { names: "TANYA JACINTA RYLAH", rgb: "120, 33, 112", loc: "WALK TO 9/11", in: "10:40", out: "11:00", notes: "" },
+            { names: "DARREN NATHAN MAYA", rgb: "33, 92, 152", loc: "WALK TO 9/11", in: "11:15", out: "11:30", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "9/11", in: "11:30", out: "13:30", notes: "" },
+            { names: "DARREN NATHAN MAYA", rgb: "33, 92, 152", loc: "LEAVE 911 AND DO SOMETHING ELSE FOR A WHILE, MAYBE HAVE LUNCH", in: "12:45", out: "13:30", notes: "BEAUTIFUL HUGE SCULTURE ALONG FULTON ST BETWEEN GREENWICH AND CHURCH\nPOSSIBLE GREAT PHOTOS WITH SCULPTURE IN FOREGROUND, FREEDOM TOWER IN BACKGROUND FROM GREENWHICH ST, AND CORNER CHURCH AND DEY\nGOOD VIEW OF TOWER RIGHT UNDER SOUTH EAST CORNER\nGOOD VIEW OF TOWER  CNR LIBERTY/GREENWICH\nGOOD VIEW OF TOWER  CNR LIBERTY/WEST ST (TURNS INTO HUDSON RIVER GREENWAY)" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "WALK TO HUDSON RIVER", in: "13:30", out: "13:45", notes: "GOOD VIEW OF FREEDOM TOWER FROM BROOKFIELD PLACE COURTYARD" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "WALK ALONG HUDSON RIVER EDGE", in: "13:45", out: "14:15", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "WALK TO GHOSTBUSTERS BUILDING", in: "14:15", out: "14:30", notes: "TAKE HARRISON (VIA UNDERPASS),  ONTO HUDSON, ONTO FRANKLIN, ONTO VARICK, FOR MORE INTERESTING WALK" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "GHOSTBUSTERS", in: "14:30", out: "14:45", notes: "" },
+            { names: "TANYA DARREN", rgb: "228, 158, 221", loc: "SUBWAY TO KATZ DELI", in: "14:45", out: "15:30", notes: "" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "COULD GO TO BUBBYS OR AU CHEVEL", in: "", out: "", notes: "NEAR GHOSTBUSTERS. COULD MEET US AT GHOSTBUSTERS AND THEN ONTO KATZ TOGETHER" },
+            { names: "BRAYDEN LARISSA", rgb: "255, 192, 0", loc: "SUBWAY TO KATZ DELI", in: "15:30", out: "", notes: "MEET OTHERS BACK HERE AFTER BROOKLYN/CONEY ISLAND" },
+            { names: null, rgb: null, loc: "KATZ DELI  (LATE LUNCH OR EARLY TEA) / SOHO", in: "15:30", out: "17:30", notes: "" },
+            { names: null, rgb: null, loc: "SUBWAY TO M&M WORLD", in: "17:30", out: "18:10", notes: "" },
+            { names: null, rgb: null, loc: "M&M WORLD", in: "18:10", out: "18:50", notes: "" },
+            { names: null, rgb: null, loc: "REESE'S STUFF YOUR CUP", in: "18:50", out: "21:00", notes: "AT TIMES SQUARE" },
+            { names: null, rgb: null, loc: "TIMES SQUARE", in: "18:50", out: "21:00", notes: "I THINK AROUND 7TH/BROADWAY  & 46TH. COULD PROBABLY FOLLOW 7TH DOWN TO 40TH FOR BIG CITY VIEWS (BUT VIEW LOOKING NORTH WHERE WE CAME FROM) AND THEN DOWN TO 36TH, ACROSS TO 6TH BACK TO HOTEL" }
+        ]
+    };
+
+    let currentDay = 'Fri';
+    let completionState = {};
+
+    function renderRows() {
+        const days = Object.keys(scheduleData);
+        days.forEach(day => {
+            const container = document.getElementById(day);
+            container.innerHTML = ""; 
+            scheduleData[day].forEach((item, index) => {
+                const id = `${day}-${index}`;
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'row';
+
+                const btnContainer = document.createElement('div');
+                btnContainer.className = 'log-btn-container';
+                const btn = document.createElement('button');
+                btn.className = completionState[id] ? 'log-btn completed' : 'log-btn';
+                btn.innerText = 'Log';
+                btn.onclick = () => {
+                    completionState[id] = !completionState[id];
+                    btn.className = completionState[id] ? 'log-btn completed' : 'log-btn';
+                    calculateStatus();
+                };
+                btnContainer.appendChild(btn);
+
+                const dataDiv = document.createElement('div');
+                dataDiv.className = 'row-data';
+                
+                let html = "";
+                if (item.names && item.names.trim() !== "") {
+                    const rgbArr = item.rgb.split(',').map(n => parseInt(n.trim()));
+                    const brightness = (rgbArr[0] * 299 + rgbArr[1] * 587 + rgbArr[2] * 114) / 1000;
+                    const textColor = brightness > 125 ? 'black' : 'white';
+                    html += `<div class="name-badge" style="background-color: rgb(${item.rgb}); color: ${textColor}">${item.names}</div>`;
+                }
+
+                html += `<div class="location-main">${item.loc}</div>`;
+
+                if (item.notes && item.notes.trim() !== "") {
+                    html += `<div class="notes-text">${item.notes}</div>`;
+                }
+
+                html += `
+                    <div class="time-box">
+                        <div class="time-item">In: <span>${item.in}</span></div>
+                        <div class="time-item">Out: <span>${item.out}</span></div>
+                    </div>
+                `;
+                
+                dataDiv.innerHTML = html;
+                rowDiv.appendChild(btnContainer);
+                rowDiv.appendChild(dataDiv);
+                container.appendChild(rowDiv);
+            });
+        });
+    }
+
+    function calculateStatus() {
+        const rows = scheduleData[currentDay];
+        let lastOut = null;
+        rows.forEach((item, index) => {
+            if (completionState[`${currentDay}-${index}`]) lastOut = item.out;
+        });
+        updateHeader(lastOut);
+    }
+
+    function updateHeader(targetTimeStr) {
+        const bar = document.getElementById('status-bar');
+        const timer = document.getElementById('status-timer');
+        const label = document.getElementById('status-label');
+
+        if (!targetTimeStr || targetTimeStr === "" || targetTimeStr.indexOf(':') === -1) {
+            bar.style.backgroundColor = 'var(--status-bg-neutral)';
+            timer.innerText = "00:00:00";
+            label.innerText = "Ready to start";
+            return;
+        }
+
+        const now = new Date();
+        const [h, m] = targetTimeStr.split(':').map(Number);
+        const target = new Date();
+        target.setHours(h, m, 0, 0);
+
+        const diff = target - now;
+        const absDiff = Math.abs(diff);
+        const hh = Math.floor(absDiff / 3600000).toString().padStart(2, '0');
+        const mm = Math.floor((absDiff % 3600000) / 60000).toString().padStart(2, '0');
+        const ss = Math.floor((absDiff % 60000) / 1000).toString().padStart(2, '0');
+        
+        timer.innerText = `${hh}:${mm}:${ss}`;
+
+        if (diff >= 0) {
+            bar.style.backgroundColor = 'var(--btn-green)';
+            label.innerText = "Ahead of Schedule";
+        } else {
+            bar.style.backgroundColor = 'var(--btn-red)';
+            label.innerText = "Behind Schedule";
+        }
+    }
+
+    function openDay(day) {
+        currentDay = day;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        const activeTab = Array.from(document.querySelectorAll('.tab')).find(t => t.innerText === day);
+        if(activeTab) activeTab.classList.add('active');
+        
+        document.querySelectorAll('.day-view').forEach(v => v.classList.remove('active'));
+        document.getElementById(day).classList.add('active');
+        calculateStatus();
+    }
+
+    function resetCurrentDay() {
+        if(!confirm("Reset all logs for " + currentDay + "?")) return;
+        scheduleData[currentDay].forEach((item, index) => {
+            completionState[`${currentDay}-${index}`] = false;
+        });
+        renderRows();
+        calculateStatus();
+    }
+
+    renderRows();
+    setInterval(calculateStatus, 1000);
+</script>
+</body>
+</html>
